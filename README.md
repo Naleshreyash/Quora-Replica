@@ -46,18 +46,7 @@ This system uses  **Bloom Filters for feed deduplication**, **Redis ZSets for tr
 
 ---
 
-## 🏗️ System Architecture
 
-### Feed Flow
-
-1. **Write Path:** When a user posts a question/answer, an event is fired.
-2. **Fan-Out:** The system calculates a "Trending Score" based on interactions and pushes IDs to Redis ZSets.
-3. **Read Path:**
-* Client requests feed.
-* System fetches candidates from Redis (Topics + Global).
-* **Bloom Filter Check:** Filters out IDs present in the user's "Seen" filter.
-* **Hydration:** Fetches actual content for remaining IDs from MySQL (optimized with batching).
-* **Response:** Returns paginated JSON.
 
 
 

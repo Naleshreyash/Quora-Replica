@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: Quora
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+  datasource:
+    # 1. Connection Details
+    url: jdbc:mysql://localhost:3306/quora_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Mysql@02
+
+    # 2. The Driver (Modern MySQL 8.0+ driver)
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      # Default is 10. Let's bump it up.
+      maximum-pool-size: 20
+      # How long a user waits for a connection before giving up (30s is default)
+      connection-timeout: 30000
+      # Minimum idle connections to keep ready
+      minimum-idle: 5
+  jpa:
+    # 3. Database Schema Management
+    hibernate:
+      ddl-auto: update
+
+    # 4. Debugging (Optional but recommended for dev)
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        # Helps Hibernate generate optimized SQL for your specific version
+        dialect: org.hibernate.dialect.MySQL8Dialect
+
+  redis:
+    host: localhost
+    port: 6379
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  "health,info,metrics,prometheus"
+
+  endpoint:
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+
+
+
+
